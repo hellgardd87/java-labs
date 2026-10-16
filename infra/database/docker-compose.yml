@@ -1,0 +1,13 @@
+  services:
+    postgres:
+      image: postgres:18
+      environment:
+        POSTGRES_DB: department
+        POSTGRES_USER: ${DATABASE_USERNAME}
+        POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+      ports:
+        - "5433:5432"
+      volumes:
+        - department_postgres_data:/var/lib/postgresql
+  volumes:
+    department_postgres_data:
