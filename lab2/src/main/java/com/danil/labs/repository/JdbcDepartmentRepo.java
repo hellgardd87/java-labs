@@ -1,6 +1,8 @@
 package com.danil.labs.repository;
 
 import com.danil.labs.entity.DepartmentEntity;
+import com.danil.labs.exception.RepositoryException;
+
 import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
@@ -31,7 +33,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
                 throw new SQLException("INSERT не вернул id");
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("Не удалось сохранить подразделение", e);
+            throw new RepositoryException("Не удалось сохранить подразделение", e);
         }
     }
 
@@ -53,7 +55,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
               return null;
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("Не удалось найти подразделение о id: " + id, e);
+            throw new RepositoryException("Не удалось найти подразделение о id: " + id, e);
         }
     }
 
@@ -75,7 +77,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
                 return null;
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("Не удалось найти подразделение по имени: " + name, e);
+            throw new RepositoryException("Не удалось найти подразделение по имени: " + name, e);
         }
     }
 
@@ -96,7 +98,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
                 }
             return departments;
         } catch (SQLException e) {
-            throw new IllegalStateException("Не удалось получить список подразделений", e);
+            throw new RepositoryException("Не удалось получить список подразделений", e);
         }
     }
 
@@ -118,7 +120,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
             statement.setInt(3, entity.getId());
             return statement.executeUpdate() > 0;
         } catch (SQLException e) {
-            throw new IllegalStateException("Не удалось обновить подразделение с id: " + entity.getId(), e);
+            throw new RepositoryException("Не удалось обновить подразделение с id: " + entity.getId(), e);
         }
     }
 
@@ -130,7 +132,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
             statement.setInt(1, id);
             statement.executeUpdate();
         } catch (SQLException e) {
-            throw new IllegalStateException("Не удалось удалить подразделение с id: " + id, e);
+            throw new RepositoryException("Не удалось удалить подразделение с id: " + id, e);
         }
     }
 }
