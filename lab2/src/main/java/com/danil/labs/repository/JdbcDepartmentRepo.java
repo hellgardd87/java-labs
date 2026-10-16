@@ -7,9 +7,12 @@ import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class JdbcDepartmentRepo implements DepartmentRepository {
     private final DataSource dataSource;
+    private static final Logger log = LoggerFactory.getLogger(JdbcDepartmentRepo.class);
 
     public JdbcDepartmentRepo(DataSource dataSource) {
         this.dataSource = dataSource;
@@ -33,6 +36,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
                 throw new SQLException("INSERT не вернул id");
             }
         } catch (SQLException e) {
+            log.error("Не удалось сохранить подразделение", e);
             throw new RepositoryException("Не удалось сохранить подразделение", e);
         }
     }
@@ -55,6 +59,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
               return null;
             }
         } catch (SQLException e) {
+            log.error("не удалось найти подразделение по id: {}", id, e);
             throw new RepositoryException("Не удалось найти подразделение о id: " + id, e);
         }
     }
@@ -77,6 +82,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
                 return null;
             }
         } catch (SQLException e) {
+            log.error("Не удолось найти подразделение по имени {}", name, e);
             throw new RepositoryException("Не удалось найти подразделение по имени: " + name, e);
         }
     }
@@ -98,6 +104,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
                 }
             return departments;
         } catch (SQLException e) {
+            log.error("Не удалось получить список подразделений", e);
             throw new RepositoryException("Не удалось получить список подразделений", e);
         }
     }
@@ -120,6 +127,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
             statement.setInt(3, entity.getId());
             return statement.executeUpdate() > 0;
         } catch (SQLException e) {
+            log.error("Не удалось обновить подразделение с id {}", entity.getId(), e);
             throw new RepositoryException("Не удалось обновить подразделение с id: " + entity.getId(), e);
         }
     }
@@ -132,6 +140,7 @@ public class JdbcDepartmentRepo implements DepartmentRepository {
             statement.setInt(1, id);
             statement.executeUpdate();
         } catch (SQLException e) {
+            log.error("Не удалось удалить подразделение с id {}", id, e);
             throw new RepositoryException("Не удалось удалить подразделение с id: " + id, e);
         }
     }

@@ -21,7 +21,7 @@ public class CsvReader {
             String inputString;
 
             while ((inputString = reader.readLine()) != null) {
-                String[] charactersInfo = inputString.split(",", -1);
+                String[] charactersInfo = inputString.split(",");
                 Character newCharacter = new Character(
                         Integer.parseInt(charactersInfo[0]),
                         charactersInfo[1],
