@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: lab3
+
+  config:
+    import: "file:./infra/database/.env[.properties]"
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      schema: ${DATABASE_SCHEMA}
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    default-schema: ${DATABASE_SCHEMA}
+
+server:
+  port: 8080
